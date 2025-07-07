@@ -1,6 +1,6 @@
 # 插件功能
 
-![image](https://github.com/user-attachments/assets/6b27c396-b2b4-45a6-8035-d070632e963d)
+![image](https://github.com/user-attachments/assets/66a56d02-7892-4adf-b2e7-13e124e32370)
 
 通过插件，可以对本程序的功能进行适当的扩展；并且，非开源模块也是通过插件实现。未获授权的程序，可以正常运行插件，但是有时间限制，到达限制时插件自动断开。截止v1.0.1.2，一共实现了7个插件。本文对这些插件进行简要介绍。
 
