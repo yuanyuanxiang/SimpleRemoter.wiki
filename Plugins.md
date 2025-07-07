@@ -12,7 +12,7 @@
 
 ## DrawingBoard
 
-![image](https://github.com/user-attachments/assets/e9e5b201-28f9-4d95-b10f-6e0783e09c40)
+![image](https://github.com/user-attachments/assets/91a83469-bd14-45ce-a177-c4ef108d456e)
 
 远程画板插件：在本地的画板上进行涂鸦，支持添加文字，并将本地画板在控制端镜像呈现。支持设置控制端画板的窗口位置和大小，并且支持同时展示多个画板。
 
