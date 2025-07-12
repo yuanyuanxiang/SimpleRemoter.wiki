@@ -105,3 +105,45 @@ If a license is obtained, future versions of the software can continue to be use
 ⚠️ This software is **intended for lawful, legitimate, and compliant use only**.
 Any use of this software for illegal, malicious, infringing, or unethical purposes is strictly prohibited.
 The author shall not be held liable for any legal issues, damages, or disputes resulting from misuse of the software, and reserves the right to refuse or revoke authorization if improper use is discovered or suspected. No refunds for paid fees.
+
+# 生成参数
+
+<img width="606" height="239" alt="image" src="https://github.com/user-attachments/assets/506e093e-3222-443c-b1d9-4382506c3cee" />
+
+自v1.1.3版本起，生成服务端（受控程序）支持如下参数：
+
+* 服务程序（受控程序类型）
+1.  TestRun-磁盘DLL：TestRun程序加载其所在目录下的`ServerDll.dll`运行，`TestRun.exe`和`ServerDll.dll`需放在同一个目录。
+2.  TestRun-内存DLL：TestRun程序从主控程序请求`ServerDll.dll`，主控程序通过网络将该DLL发送至TestRun，在内存执行。因此，只需要`TestRun.exe`。
+3.  TestRun-注入记事本：仅限64位架构可用。TestRun将一个内存DLL加载器注入到记事本，记事本从主控程序获取核心DLL在内存执行。因此，只需要`TestRun.exe`。
+4.  ghost.exe：包含`ServerDll.dll`核心功能，编译为单个程序，没有DLL依赖，单个程序即可运行。
+5.  ServerDll.dll：核心模块，加载即会触发上线功能，可通过`Rundll32.exe`调用。
+6.  选择文件：选择主控程序支持的文件，写入上线信息。
+
+上述TestRun和ghost.exe，如果以管理员权限运行，则会向注册表写入开机启动项，或许能成功。请用户自行测试。上述程序有的要求主控程序正确配置“公网IP”，否则可能无法上线。**如果没有公网IP或自动识别的公网IP不准确，请修改为局域网内IP。** 这种情况只能在局域网内使用本软件。如需跨网使用，请参照主页的配置方法进行操作。
+
+* 主控IP地址
+
+配置主控程序IP或域名（请勿输入http之类前缀），多个上线地址用英文分号分隔，最多可输入99个字符。在字符数允许范围内，上线地址个数没有限制。
+
+* 上线端口（Port）
+
+只可以输入一个端口，此端口即主控程序所监听的端口。自v1.1.2起，主控程序同时监听TCP和UDP，端口相同。
+
+* 系统架构
+1.  64位Windows：当前主流的Windows操作系统是64位架构，故这是默认值
+2.  32位Windows：这应该是小众需求，只有目标系统比较老旧才选择此项。当然，32位程序也可以在64位Windows运行。因此用户可以图个方便，只生成32位程序，不论是32位还是64位Windows，都可以部署。**但是，64位程序具有更好的错误处理流程，程序会更稳定。**
+
+* 上线模式（配置多个IP时）
+1.  随机上线：从多个IP地址中随机选择一个尝试上线，如果连接失败，随机选择下一个
+2.  并发上线：并行向所配置的多个IP地址进行上线
+
+* 上线协议
+1.  TCP
+2.  UDP
+3.  HTTP
+
+* 加密类型
+1.  Shine：默认值，数据没有加密，抓包能看到数据包包头的"Shine"字段
+2.  HELL：会对数据包进行抗流量分析处理，抓包无法看到数据包固定的包头，且传输的数据包经过一定的混淆
+
