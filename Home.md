@@ -108,9 +108,9 @@ The author shall not be held liable for any legal issues, damages, or disputes r
 
 # 生成参数
 
-<img width="606" height="239" alt="image" src="https://github.com/user-attachments/assets/506e093e-3222-443c-b1d9-4382506c3cee" />
+<img width="604" height="260" alt="image" src="https://github.com/user-attachments/assets/aee44dab-f991-49a3-8b2c-c86cbb366232" />
 
-自v1.1.3版本起，生成服务端（受控程序）支持如下参数：
+自v1.1.3版本起，生成服务端（受控程序）支持如下参数（如果你没有看到相关参数，请使用最新版本主控程序）：
 
 * 服务程序（受控程序类型）
 1.  TestRun-磁盘DLL：TestRun程序加载其所在目录下的`ServerDll.dll`运行，`TestRun.exe`和`ServerDll.dll`需放在同一个目录。
@@ -142,8 +142,21 @@ The author shall not be held liable for any legal issues, damages, or disputes r
 1.  TCP
 2.  UDP
 3.  HTTP
+4.  随机（随机选择上述3种协议之一）
+5.  KCP
+
+**注意：除了TCP，其他上线方式没有经过广泛测试和使用，可能不稳定，会有无法上线、失控和掉线的现象发生。**
 
 * 加密类型
 1.  Shine：默认值，数据没有加密，抓包能看到数据包包头的"Shine"字段
 2.  HELL：会对数据包进行抗流量分析处理，抓包无法看到数据包固定的包头，且传输的数据包经过一定的混淆
 
+* 分组名称
+
+可在此输入被控机器的分组名称，字符数限制为23，默认分组名称是"default"。
+
+* 加壳
+
+1.  无。不对受控程序进行任何加壳。
+2.  UPX。对受控程序加UPX壳。
+3.  SHELLCODE。将受控程序转换为Shellcode（带AES混淆）并写入一个默认的加载器，所生成的程序是该加载器。
