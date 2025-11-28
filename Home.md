@@ -118,9 +118,13 @@ The author shall not be held liable for any legal issues, damages, or disputes r
 3.  TestRun-注入记事本：仅限64位架构可用。TestRun将一个内存DLL加载器注入到记事本，记事本从主控程序获取核心DLL在内存执行。因此，只需要`TestRun.exe`。
 4.  ghost.exe：包含`ServerDll.dll`核心功能，编译为单个程序，没有DLL依赖，单个程序即可运行。
 5.  ServerDll.dll：核心模块，加载即会触发上线功能，可通过`Rundll32.exe`调用。
-6.  选择文件：选择主控程序支持的文件，写入上线信息。
+6.  TinyRun.dll: 通过socket请求`ServerDll.dll`的shellcode，并进行执行。
+7.  ghost.exe-Windows服务：采用服务+代理架构，默认执行时将尝试安装Windows服务，并启动代理负责实际工作。**该模式解决了被控锁屏后无法远程控制的问题。**
+8.  选择文件：选择主控程序支持的文件，写入上线信息。
 
 上述TestRun和ghost.exe，如果以管理员权限运行，则会向注册表写入开机启动项，或许能成功。请用户自行测试。上述程序有的要求主控程序正确配置“公网IP”，否则可能无法上线。**如果没有公网IP或自动识别的公网IP不准确，请修改为局域网内IP。** 这种情况只能在局域网内使用本软件。如需跨网使用，请参照主页的配置方法进行操作。
+
+倘若采用Windows服务模式安装被控程序并且成功，被控端将以SYSTEM身份运行，具有最高权限。
 
 * 主控IP地址
 
@@ -159,4 +163,5 @@ The author shall not be held liable for any legal issues, damages, or disputes r
 
 1.  无。不对受控程序进行任何加壳。
 2.  UPX。对受控程序加UPX壳。
-3.  SHELLCODE。将受控程序转换为Shellcode（带AES混淆）并写入一个默认的加载器，所生成的程序是该加载器。
+3.  SHELLCODE + AES。将受控程序转换为Shellcode（带AES混淆）并写入一个默认的加载器，所生成的程序是该加载器。
+4.  PE->SHELLCODE。将所生成的文件转换为SHELLCODE，且同时还可以作为普通PE运行。
